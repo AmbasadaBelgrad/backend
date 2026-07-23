@@ -11,7 +11,6 @@ run_compose() {
     # set default value from env
     local project_name="dev"
 
-
     # run command
     docker compose \
         -p "${project_name}" \
