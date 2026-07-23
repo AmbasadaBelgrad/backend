@@ -81,4 +81,4 @@ jobs:
           script: |
             mkdir -p ~/frontend/dist
             cd backend
-            docker/deploy_dev_server.sh
+            docker/deploy_prod_server.sh
