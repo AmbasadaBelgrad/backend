@@ -54,10 +54,22 @@ class AboutParagraphInline(admin.StackedInline):
     ordering = ('order',)
     verbose_name = _('Параграф секции "О нас"')
     verbose_name_plural = _('📋 Параграфы секции "О нас"')
-    classes = ['collapse']
+    # Keep the text blocks visible so editors can immediately update the
+    # support/donation paragraph without opening a collapsed section.
+    classes = []
     formfield_overrides = FIELD_OVERRIDES
 
     fieldsets = (
+        (
+            _('Редактирование текста доната'),
+            {
+                'fields': (),
+                'description': _(
+                    'Текст блока поддержки редактируется в абзаце с заголовком «Поддержать нас». '
+                    'Измените заголовок и основной текст в нужной языковой версии.'
+                ),
+            },
+        ),
         (_('Основная информация'), {'fields': ('order',)}),
         (
             _('Переводы (Русский)'),
